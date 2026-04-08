@@ -1,0 +1,570 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.wrap{max-width:880px;margin:0 auto;padding:1.5rem 1rem 4rem}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding-bottom:1.5rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:2rem;flex-wrap:wrap;gap:8px}
+.top-name{font-size:28px;font-weight:500;letter-spacing:-0.03em}
+.top-sub{font-size:13px;color:var(--color-text-tertiary);margin-top:2px}
+.top-badge{font-size:11px;padding:4px 14px;border-radius:100px;background:#E6F1FB;color:#185FA5;font-weight:500}
+
+.nav{display:flex;gap:6px;margin-bottom:2rem;flex-wrap:wrap}
+.nb{font-size:13px;padding:7px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.nb:hover{background:var(--color-background-secondary)}
+.nb.on{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+
+.sec{display:none}.sec.on{display:block}
+.ey{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:.5rem}
+.h2{font-size:20px;font-weight:500;margin-bottom:.4rem}
+.sub{font-size:14px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:1.75rem}
+
+.logo-hero{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:3rem 2rem;display:flex;flex-direction:column;align-items:center;gap:2rem;margin-bottom:1.5rem}
+.logo-dark{background:#0D0D0D;border-radius:var(--border-radius-lg);padding:2.5rem;display:flex;align-items:center;justify-content:center;flex:1;min-width:200px}
+.logo-light-box{background:#F7F6F2;border-radius:var(--border-radius-lg);padding:2.5rem;display:flex;align-items:center;justify-content:center;flex:1;min-width:200px}
+.logo-row{display:flex;gap:1rem;width:100%;flex-wrap:wrap}
+.logo-label{font-size:11px;color:var(--color-text-tertiary);text-align:center;margin-top:.5rem;font-family:var(--font-mono)}
+
+.logo-svg-dark text{fill:#FFFFFF}
+.logo-svg-light text{fill:#0D0D0D}
+
+.color-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:1.5rem}
+.swatch{border-radius:var(--border-radius-md);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.swatch-block{height:80px}
+.swatch-info{padding:8px 10px;background:var(--color-background-primary)}
+.swatch-name{font-size:12px;font-weight:500}
+.swatch-hex{font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-mono)}
+.swatch-role{font-size:10px;color:var(--color-text-tertiary);margin-top:2px}
+
+.type-block{margin-bottom:2rem}
+.type-row{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1rem}
+.type-meta{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.type-label{font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-mono)}
+.type-spec{font-size:11px;color:var(--color-text-tertiary);text-align:right}
+.type-sample{line-height:1.2}
+
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.voice-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.vc-title{font-size:13px;font-weight:500;margin-bottom:8px}
+.vc-do{font-size:12px;color:var(--color-text-secondary);padding:4px 0;padding-left:14px;position:relative;line-height:1.5}
+.vc-do::before{content:'—';position:absolute;left:0;color:var(--color-text-tertiary)}
+
+.tagline-list{margin-bottom:2rem}
+.tl-item{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:.75rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.tl-text{font-size:16px;font-weight:500;line-height:1.3;flex:1}
+.tl-use{font-size:11px;color:var(--color-text-tertiary);white-space:nowrap;margin-top:2px}
+.tl-star{background:#FAEEDA;color:#854F0B;font-size:10px;padding:2px 8px;border-radius:100px}
+
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem}
+.app-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.app-header{padding:1rem 1.25rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.app-title{font-size:13px;font-weight:500}
+.app-body{padding:1.25rem}
+.app-item{font-size:13px;color:var(--color-text-secondary);padding:4px 0;padding-left:14px;position:relative;line-height:1.5}
+.app-item::before{content:'—';position:absolute;left:0;color:var(--color-text-tertiary)}
+
+.pos-block{margin-bottom:2rem}
+.pos-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1rem}
+.pos-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:8px}
+.pos-text{font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.pos-text strong{color:var(--color-text-primary);font-weight:500}
+
+.domain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:2rem}
+.domain-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:1rem}
+.domain-name{font-size:14px;font-weight:500;font-family:var(--font-mono);margin-bottom:4px}
+.domain-status{font-size:11px;padding:2px 8px;border-radius:100px;display:inline-block}
+.ds-go{background:#E1F5EE;color:#0F6E56}
+.ds-check{background:#FAEEDA;color:#854F0B}
+.ds-warn{background:#FAECE7;color:#993C1D}
+.domain-note{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+
+.mockup-wrap{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1.5rem}
+.browser-bar{background:var(--color-background-primary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);padding:8px 16px;display:flex;align-items:center;gap:8px;margin-bottom:1rem}
+.browser-dots{display:flex;gap:5px}
+.bdot{width:10px;height:10px;border-radius:50%}
+.browser-url{font-family:var(--font-mono);font-size:12px;color:var(--color-text-tertiary);margin-left:8px}
+.site-hero{padding:3rem 2rem;text-align:center}
+.site-eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:1rem}
+.site-h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:500;letter-spacing:-.03em;line-height:1.15;margin-bottom:1rem}
+.site-h1 em{font-style:italic;color:var(--color-text-secondary)}
+.site-p{font-size:14px;color:var(--color-text-secondary);max-width:440px;margin:0 auto 2rem;line-height:1.6}
+.site-cta{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cta-primary{background:#0D0D0D;color:#fff;font-size:13px;padding:10px 24px;border-radius:var(--border-radius-md);border:none;cursor:pointer}
+.cta-sec{background:transparent;color:var(--color-text-secondary);font-size:13px;padding:10px 24px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);cursor:pointer}
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.nav-logo{font-size:16px;font-weight:500;letter-spacing:-.02em}
+.nav-links{display:flex;gap:1.5rem}
+.nav-link{font-size:13px;color:var(--color-text-secondary)}
+
+@media(max-width:600px){
+.color-grid{grid-template-columns:1fr 1fr}
+.voice-grid{grid-template-columns:1fr}
+.app-grid{grid-template-columns:1fr}
+.domain-grid{grid-template-columns:1fr 1fr}
+.logo-row{flex-direction:column}
+}
+</style>
+
+<div class="wrap">
+<div class="top">
+  <div>
+    <div class="top-name">Praxis</div>
+    <div class="top-sub">Brand Identity System · v1.0</div>
+  </div>
+  <span class="top-badge">Brand locked</span>
+</div>
+
+<div class="nav">
+  <button class="nb on" onclick="tab('logo',this)">Logo & mark</button>
+  <button class="nb" onclick="tab('color',this)">Color system</button>
+  <button class="nb" onclick="tab('type',this)">Typography</button>
+  <button class="nb" onclick="tab('voice',this)">Brand voice</button>
+  <button class="nb" onclick="tab('pos',this)">Positioning</button>
+  <button class="nb" onclick="tab('site',this)">Website mockup</button>
+</div>
+
+<div id="logo" class="sec on">
+  <div class="ey">01 — Logo & mark</div>
+  <div class="h2">The Praxis wordmark</div>
+  <div class="sub">A geometric P-mark that doubles as a circuit node — the point where instruction becomes action. Clean, scalable, and memorable at any size.</div>
+
+  <div class="logo-hero">
+    <div class="logo-row">
+      <div style="flex:1;min-width:200px">
+        <div class="logo-dark">
+          <svg width="180" height="48" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="8" width="4" height="32" fill="white"/>
+            <rect x="4" y="8" width="20" height="4" fill="white"/>
+            <rect x="4" y="26" width="20" height="4" fill="white"/>
+            <rect x="24" y="8" width="4" height="22" fill="white"/>
+            <rect x="14" y="12" width="10" height="14" fill="white" opacity="0.15"/>
+            <rect x="4" y="22" width="20" height="8" fill="white" opacity="0"/>
+            <text x="38" y="35" font-family="Georgia, serif" font-size="28" font-weight="400" letter-spacing="-0.03em" fill="white">praxis</text>
+          </svg>
+        </div>
+        <div class="logo-label">on dark</div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div class="logo-light-box">
+          <svg width="180" height="48" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="8" width="4" height="32" fill="#0D0D0D"/>
+            <rect x="4" y="8" width="20" height="4" fill="#0D0D0D"/>
+            <rect x="4" y="26" width="20" height="4" fill="#0D0D0D"/>
+            <rect x="24" y="8" width="4" height="22" fill="#0D0D0D"/>
+            <text x="38" y="35" font-family="Georgia, serif" font-size="28" font-weight="400" letter-spacing="-0.03em" fill="#0D0D0D">praxis</text>
+          </svg>
+        </div>
+        <div class="logo-label">on light</div>
+      </div>
+    </div>
+
+    <div class="logo-row">
+      <div style="flex:1;min-width:200px">
+        <div class="logo-dark" style="padding:2rem">
+          <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="4" height="24" fill="white"/>
+            <rect x="6" y="4" width="16" height="4" fill="white"/>
+            <rect x="6" y="18" width="16" height="4" fill="white"/>
+            <rect x="22" y="4" width="4" height="18" fill="white"/>
+            <circle cx="24" cy="28" r="4" fill="white" opacity="0.9"/>
+            <rect cx="24" cy="22" width="4" height="2" fill="white"/>
+          </svg>
+        </div>
+        <div class="logo-label">icon mark — dark</div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div class="logo-light-box" style="padding:2rem">
+          <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="4" height="24" fill="#0D0D0D"/>
+            <rect x="6" y="4" width="16" height="4" fill="#0D0D0D"/>
+            <rect x="6" y="18" width="16" height="4" fill="#0D0D0D"/>
+            <rect x="22" y="4" width="4" height="18" fill="#0D0D0D"/>
+            <circle cx="24" cy="28" r="4" fill="#185FA5"/>
+          </svg>
+        </div>
+        <div class="logo-label">icon mark — light (with accent)</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1rem">
+    <div class="ey" style="margin-bottom:1rem">Logo design rationale</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:5px">The P-mark</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.5">A geometric sans-serif P, stripped to pure lines. The bottom of the P extends into a dot — the moment thought becomes action. Minimal, architectural, modern.</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:5px">The wordmark</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.5">Lowercase serif. Praxis is a philosophical word — it deserves type with character. The italic weight for the tagline creates contrast between the name (solid) and the promise (fluid).</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:5px">The accent dot</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.5">The blue circle in the icon mark is the "execution point" — the moment the agent fires. It's the only color allowed in the mark. On dark, it disappears for clean monochrome.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="color" class="sec">
+  <div class="ey">02 — Color system</div>
+  <div class="h2">The Praxis palette</div>
+  <div class="sub">Anchored in near-black and off-white — the palette of serious tools. One electric blue as the action color. One warm gray for depth. Everything else is space.</div>
+
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="swatch-block" style="background:#0D0D0D"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Obsidian</div>
+        <div class="swatch-hex">#0D0D0D</div>
+        <div class="swatch-role">Primary brand / backgrounds</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#1A6BF5"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Execute Blue</div>
+        <div class="swatch-hex">#1A6BF5</div>
+        <div class="swatch-role">Action / CTAs / links</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#F5F4EF"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Parchment</div>
+        <div class="swatch-hex">#F5F4EF</div>
+        <div class="swatch-role">Light bg / contrast surfaces</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#6B6B6B"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Stone</div>
+        <div class="swatch-hex">#6B6B6B</div>
+        <div class="swatch-role">Body text / secondary</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#E8E7E2"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Chalk</div>
+        <div class="swatch-hex">#E8E7E2</div>
+        <div class="swatch-role">Borders / dividers / surfaces</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1.5rem">
+    <div class="ey" style="margin-bottom:1rem">Color usage rules</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:6px">Do</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.7">— Obsidian on Parchment for hero sections<br>— Execute Blue only on interactive elements<br>— Parchment bg for the marketing site<br>— Obsidian bg for the product dashboard<br>— Maximum 2 colors on any single screen</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:6px">Don't</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.7">— No gradients anywhere<br>— Never use Execute Blue as a background<br>— No red or green in the UI (except system status)<br>— No color in the logo except the accent dot<br>— Never use more than one accent color per page</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div style="background:#0D0D0D;border-radius:var(--border-radius-lg);padding:2rem">
+      <div style="font-size:22px;font-weight:500;color:#fff;letter-spacing:-.02em;margin-bottom:8px">Dark mode</div>
+      <div style="font-size:13px;color:#6B6B6B;line-height:1.6;margin-bottom:1.5rem">The primary product experience. Serious, focused, distraction-free. Agents do their work in the dark.</div>
+      <div style="background:#1A1A1A;border-radius:var(--border-radius-md);padding:12px 16px;border:0.5px solid #2A2A2A">
+        <div style="font-size:12px;color:#6B6B6B;margin-bottom:4px">Agent running</div>
+        <div style="font-size:14px;color:#fff">Outbound Sales Agent · 47 actions</div>
+      </div>
+      <div style="margin-top:10px;background:#1A6BF5;border-radius:var(--border-radius-md);padding:10px 16px;text-align:center;font-size:13px;color:#fff">Approve next action</div>
+    </div>
+    <div style="background:#F5F4EF;border-radius:var(--border-radius-lg);padding:2rem">
+      <div style="font-size:22px;font-weight:500;color:#0D0D0D;letter-spacing:-.02em;margin-bottom:8px">Light mode</div>
+      <div style="font-size:13px;color:#6B6B6B;line-height:1.6;margin-bottom:1.5rem">Used for the marketing site and onboarding. Open, inviting, warm. The Parchment base sets Praxis apart from cold white-background SaaS.</div>
+      <div style="background:#fff;border-radius:var(--border-radius-md);padding:12px 16px;border:0.5px solid #E8E7E2">
+        <div style="font-size:12px;color:#6B6B6B;margin-bottom:4px">Agent running</div>
+        <div style="font-size:14px;color:#0D0D0D">Outbound Sales Agent · 47 actions</div>
+      </div>
+      <div style="margin-top:10px;background:#0D0D0D;border-radius:var(--border-radius-md);padding:10px 16px;text-align:center;font-size:13px;color:#fff">Approve next action</div>
+    </div>
+  </div>
+</div>
+
+<div id="type" class="sec">
+  <div class="ey">03 — Typography</div>
+  <div class="h2">Type system</div>
+  <div class="sub">Two typefaces. One serif for authority and history — Praxis is a classical word and deserves classical type. One geometric sans for clarity and function. Never mixed on the same line.</div>
+
+  <div class="type-block">
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-label">Display / headlines · Freight Display or Lora (free)</span>
+        <span class="type-spec">Serif · use for H1, hero text, pull quotes</span>
+      </div>
+      <div class="type-sample" style="font-family:'Georgia',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:400;letter-spacing:-.02em;line-height:1.1">
+        Theory meets<br><em style="color:var(--color-text-secondary)">execution.</em>
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-label">UI / body · DM Sans or Inter (free)</span>
+        <span class="type-spec">Sans · use for everything inside the product</span>
+      </div>
+      <div style="font-size:15px;color:var(--color-text-secondary);line-height:1.7">
+        Deploy autonomous AI agents that handle your sales, research, and operations — described in plain English, running in minutes, producing real results while you focus on building.
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-label">Mono / technical · JetBrains Mono</span>
+        <span class="type-spec">Mono · agent logs, code, action feeds</span>
+      </div>
+      <div style="font-family:'Courier New',monospace;font-size:13px;color:var(--color-text-secondary);line-height:1.8;background:var(--color-background-secondary);padding:1rem;border-radius:var(--border-radius-md)">
+        <span style="color:var(--color-text-tertiary)">[02:14:07]</span> Agent searching LinkedIn for Series A founders...<br>
+        <span style="color:var(--color-text-tertiary)">[02:14:09]</span> Found 23 matches · drafting emails...<br>
+        <span style="color:var(--color-text-tertiary)">[02:14:31]</span> <span style="color:#1A6BF5">Awaiting approval</span> · 23 emails ready to send
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem">
+    <div class="ey" style="margin-bottom:.75rem">Type scale</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:baseline;gap:16px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><span style="font-family:'Georgia',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:400;letter-spacing:-.03em;line-height:1">Praxis</span><span style="font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-mono);margin-left:auto">Display · 48px+ · serif</span></div>
+      <div style="display:flex;align-items:baseline;gap:16px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><span style="font-family:'Georgia',serif;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:400;letter-spacing:-.02em">Deploy AI agents that work</span><span style="font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-mono);margin-left:auto">H1 · 28px · serif</span></div>
+      <div style="display:flex;align-items:baseline;gap:16px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><span style="font-size:18px;font-weight:500">Your agent templates</span><span style="font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-mono);margin-left:auto">H2 · 18px · sans 500</span></div>
+      <div style="display:flex;align-items:baseline;gap:16px;padding:6px 0"><span style="font-size:14px;color:var(--color-text-secondary)">Connect your tools and deploy in minutes</span><span style="font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-mono);margin-left:auto">Body · 14px · sans 400</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="voice" class="sec">
+  <div class="ey">04 — Brand voice</div>
+  <div class="h2">How Praxis speaks</div>
+  <div class="sub">The voice of a confident expert who has already done the thing you're trying to do. Not hype. Not jargon. Clarity with weight behind it.</div>
+
+  <div class="voice-grid">
+    <div class="voice-card">
+      <div class="vc-title">Praxis is...</div>
+      <div class="vc-do">Precise — every word earns its place</div>
+      <div class="vc-do">Confident — states facts, doesn't hedge</div>
+      <div class="vc-do">Philosophical — nods to depth without showing off</div>
+      <div class="vc-do">Action-first — sentences start with verbs</div>
+      <div class="vc-do">Human — warm but not casual, formal but not cold</div>
+    </div>
+    <div class="voice-card">
+      <div class="vc-title">Praxis is never...</div>
+      <div class="vc-do">Hypey — "revolutionary," "game-changing," "10x"</div>
+      <div class="vc-do">Technical for no reason — jargon without payoff</div>
+      <div class="vc-do">Cute — emojis, exclamation points, bro-speak</div>
+      <div class="vc-do">Vague — "powerful," "seamless," "robust"</div>
+      <div class="vc-do">Passive — "results can be achieved" never appears</div>
+    </div>
+  </div>
+
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1.5rem">
+    <div class="ey" style="margin-bottom:1rem">Voice in action — before & after</div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div style="padding:1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+          <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:6px;text-decoration:line-through">Generic AI voice</div>
+          <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.6">"Our revolutionary AI platform empowers you to leverage cutting-edge autonomous agents to supercharge your business workflows."</div>
+        </div>
+        <div style="padding:1rem;background:#E1F5EE;border-radius:var(--border-radius-md)">
+          <div style="font-size:11px;color:#0F6E56;margin-bottom:6px">Praxis voice</div>
+          <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.6">"Describe the task. Praxis deploys an agent that handles it — while you build the next thing."</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div style="padding:1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+          <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:6px;text-decoration:line-through">Generic AI voice</div>
+          <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.6">"Get started with our easy-to-use no-code interface and see amazing results in no time!"</div>
+        </div>
+        <div style="padding:1rem;background:#E1F5EE;border-radius:var(--border-radius-md)">
+          <div style="font-size:11px;color:#0F6E56;margin-bottom:6px">Praxis voice</div>
+          <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.6">"Your first agent runs in under five minutes. No engineers. No integrations team. Just a goal and a tool list."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ey" style="margin-bottom:1rem">Taglines — pick one as the primary</div>
+  <div class="tagline-list">
+    <div class="tl-item">
+      <div>
+        <div class="tl-text">From intention to execution — instantly.</div>
+        <div class="tl-use" style="margin-top:6px;font-size:12px;color:var(--color-text-tertiary)">Hero headline · homepage · most philosophical</div>
+      </div>
+      <span class="tl-star">Recommended</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-text">Describe the work. Deploy the agent. Ship the result.</div>
+      <div class="tl-use">3-beat rhythm · great for ads and social</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-text">Your AI workforce. No engineers required.</div>
+      <div class="tl-use">Direct value prop · best for cold audiences</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-text">Theory is cheap. Praxis delivers.</div>
+      <div class="tl-use">Brand attitude · great for launch day tweet</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-text">The operating system for AI-native businesses.</div>
+      <div class="tl-use">Vision statement · pitch decks · investor narrative</div>
+    </div>
+  </div>
+</div>
+
+<div id="pos" class="sec">
+  <div class="ey">05 — Positioning</div>
+  <div class="h2">What Praxis stands for</div>
+  <div class="sub">Positioning is the sentence that lives in a customer's head. It determines every word on the website, every slide in the deck, every tweet.</div>
+
+  <div class="pos-block">
+    <div class="pos-card">
+      <div class="pos-label">The one-sentence positioning statement</div>
+      <div class="pos-text" style="font-size:16px;font-family:'Georgia',serif;font-style:italic">
+        "Praxis is the no-code platform where any business owner deploys autonomous AI agents in minutes — turning strategy into execution without writing a single line of code."
+      </div>
+    </div>
+
+    <div class="pos-card">
+      <div class="pos-label">Category we're creating</div>
+      <div class="pos-text">Not <strong>"AI tools."</strong> Not <strong>"automation software."</strong> Praxis owns the category of <strong>"Autonomous Business Operations."</strong> We're the company that made AI agents accessible to everyone — the same way Shopify made e-commerce accessible and Canva made design accessible. The word Praxis itself names the category: the practice of executing ideas in the real world.</div>
+    </div>
+
+    <div class="pos-card">
+      <div class="pos-label">The Praxis promise</div>
+      <div class="pos-text">Every founder who uses Praxis gets back the one resource that can never be replaced: <strong>time.</strong> Not "saved time" as an abstract benefit. Specific, measurable time — the 3 hours you spent on outreach this week, the 2 hours lost to follow-up emails, the hour of research that still didn't produce anything useful. Praxis gives those hours back, permanently. That's the product. That's the brand.</div>
+    </div>
+
+    <div class="pos-card">
+      <div class="pos-label">Competitive moat in one line</div>
+      <div class="pos-text">Zapier automates tasks. <strong>Praxis deploys reasoning agents.</strong> The difference is not a feature — it's a category. Zapier needs you to know exactly what you want to happen. Praxis just needs you to know what you want.</div>
+    </div>
+  </div>
+
+  <div class="ey" style="margin-bottom:1rem">Domain options — register immediately</div>
+  <div class="domain-grid">
+    <div class="domain-card">
+      <div class="domain-name">getpraxis.com</div>
+      <div><span class="domain-status ds-go">Likely available</span></div>
+      <div class="domain-note">Best for launch. Action-oriented, memorable, clean.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-name">praxis.ai</div>
+      <div><span class="domain-status ds-check">Check now</span></div>
+      <div class="domain-note">.ai domains signal the category instantly. Premium if available.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-name">praxishq.com</div>
+      <div><span class="domain-status ds-go">Likely available</span></div>
+      <div class="domain-note">Solid fallback. HQ suffix is well-established in SaaS.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-name">usepraxis.com</div>
+      <div><span class="domain-status ds-go">Likely available</span></div>
+      <div class="domain-note">Verb-first domains work well for product CTAs.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-name">praxis.io</div>
+      <div><span class="domain-status ds-check">Check now</span></div>
+      <div class="domain-note">.io still respected in developer/SaaS circles.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-name">praxis.co</div>
+      <div><span class="domain-status ds-warn">Likely taken</span></div>
+      <div class="domain-note">Clean but .co is heavily registered. Verify first.</div>
+    </div>
+  </div>
+</div>
+
+<div id="site" class="sec">
+  <div class="ey">06 — Website mockup</div>
+  <div class="h2">praxis landing page · above the fold</div>
+  <div class="sub">The homepage does one job: get the visitor to the waitlist or free trial in under 10 seconds. Everything else is a distraction.</div>
+
+  <div class="mockup-wrap">
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <div class="bdot" style="background:#E24B4A"></div>
+        <div class="bdot" style="background:#EF9F27"></div>
+        <div class="bdot" style="background:#639922"></div>
+      </div>
+      <span class="browser-url">getpraxis.com</span>
+    </div>
+
+    <div style="background:#F5F4EF;border-radius:var(--border-radius-md);overflow:hidden">
+      <div class="site-nav">
+        <div style="display:flex;align-items:center;gap:8px">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="1" y="3" width="3" height="14" fill="#0D0D0D"/>
+            <rect x="4" y="3" width="10" height="3" fill="#0D0D0D"/>
+            <rect x="4" y="11" width="10" height="3" fill="#0D0D0D"/>
+            <rect x="14" y="3" width="3" height="11" fill="#0D0D0D"/>
+            <circle cx="15.5" cy="16.5" r="2.5" fill="#1A6BF5"/>
+          </svg>
+          <span class="nav-logo">praxis</span>
+        </div>
+        <div class="nav-links">
+          <span class="nav-link">Agents</span>
+          <span class="nav-link">Pricing</span>
+          <span class="nav-link">Docs</span>
+        </div>
+        <div style="background:#0D0D0D;color:#fff;font-size:12px;padding:7px 18px;border-radius:var(--border-radius-md);cursor:pointer">Get started</div>
+      </div>
+
+      <div class="site-hero">
+        <div class="site-eyebrow">Now in beta · Join 1,200+ founders</div>
+        <div class="site-h1">From intention<br>to <em>execution</em> —<br>instantly.</div>
+        <div class="site-p">Deploy autonomous AI agents that handle your sales, research, and operations. Described in plain English. Running in minutes. No engineers required.</div>
+        <div class="site-cta">
+          <button class="cta-primary">Deploy your first agent</button>
+          <button class="cta-sec">Watch 90-second demo</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:0.5px solid #E8E7E2">
+        <div style="padding:1.5rem;text-align:center;border-right:0.5px solid #E8E7E2">
+          <div style="font-size:22px;font-weight:500;color:#0D0D0D;margin-bottom:4px">5 min</div>
+          <div style="font-size:12px;color:#6B6B6B">to first agent deployed</div>
+        </div>
+        <div style="padding:1.5rem;text-align:center;border-right:0.5px solid #E8E7E2">
+          <div style="font-size:22px;font-weight:500;color:#0D0D0D;margin-bottom:4px">0 code</div>
+          <div style="font-size:12px;color:#6B6B6B">required to build or run</div>
+        </div>
+        <div style="padding:1.5rem;text-align:center">
+          <div style="font-size:22px;font-weight:500;color:#0D0D0D;margin-bottom:4px">24/7</div>
+          <div style="font-size:12px;color:#6B6B6B">agents work while you sleep</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem">
+    <div class="ey" style="margin-bottom:.75rem">Homepage structure — full page</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:24px;height:24px;background:#EEEDFE;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#534AB7;font-weight:500;flex-shrink:0">1</div><div style="font-size:13px;font-weight:500">Hero</div><div style="font-size:12px;color:var(--color-text-tertiary);margin-left:auto">Tagline + CTA + 3 stats</div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:24px;height:24px;background:#E1F5EE;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#0F6E56;font-weight:500;flex-shrink:0">2</div><div style="font-size:13px;font-weight:500">Live demo section</div><div style="font-size:12px;color:var(--color-text-tertiary);margin-left:auto">Auto-playing screen recording of agent working</div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:24px;height:24px;background:#FAEEDA;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#854F0B;font-weight:500;flex-shrink:0">3</div><div style="font-size:13px;font-weight:500">Agent template gallery</div><div style="font-size:12px;color:var(--color-text-tertiary);margin-left:auto">Sales · Research · Support — "Deploy in 1 click"</div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:24px;height:24px;background:#FAECE7;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#993C1D;font-weight:500;flex-shrink:0">4</div><div style="font-size:13px;font-weight:500">Social proof</div><div style="font-size:12px;color:var(--color-text-tertiary);margin-left:auto">3 founder testimonials with real outcome numbers</div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:24px;height:24px;background:#E6F1FB;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#185FA5;font-weight:500;flex-shrink:0">5</div><div style="font-size:13px;font-weight:500">Pricing</div><div style="font-size:12px;color:var(--color-text-tertiary);margin-left:auto">Free · Builder $49 · Scale $199</div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0"><div style="width:24px;height:24px;background:var(--color-background-secondary);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--color-text-tertiary);font-weight:500;flex-shrink:0">6</div><div style="font-size:13px;font-weight:500">Final CTA</div><div style="font-size:12px;color:var(--color-text-tertiary);margin-left:auto">"Deploy your first agent free — no credit card"</div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function tab(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
